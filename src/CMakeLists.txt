@@ -73,6 +73,7 @@ if(UNIX)  # LINUX, FREE_BSD
             include(CheckCXXSourceCompiles)
             set(CMAKE_REQUIRED_FLAGS_SAVED "${CMAKE_REQUIRED_FLAGS}")
             set(CMAKE_REQUIRED_FLAGS "${CMAKE_REQUIRED_FLAGS} -fsanitize=address -static-libasan")
+            unset(PCM_STATIC_LIBASAN_AVAILABLE CACHE)
             check_cxx_source_compiles("int main() { return 0; }" PCM_STATIC_LIBASAN_AVAILABLE)
             set(CMAKE_REQUIRED_FLAGS "${CMAKE_REQUIRED_FLAGS_SAVED}")
             if(NOT PCM_STATIC_LIBASAN_AVAILABLE)
