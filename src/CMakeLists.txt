@@ -67,7 +67,7 @@ if(UNIX)  # LINUX, FREE_BSD
         set(PCM_DYNAMIC_ASAN "")
         set(PCM_STATIC_ASAN "")
     else()
-        if(NOT PCM_NO_STATIC_LIBASAN)
+        if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT PCM_NO_STATIC_LIBASAN)
             # Not every distribution ships the static libasan (libasan.a), and the failure would
             # otherwise only show up at link time: check at configuration time and fall back.
             include(CheckCXXSourceCompiles)
