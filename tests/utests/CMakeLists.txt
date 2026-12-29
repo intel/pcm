@@ -36,6 +36,12 @@ configure_file(
     COPYONLY
 )
 
+configure_file(
+    ${CMAKE_SOURCE_DIR}/src/opCode-6-143-accel.txt
+    ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/opCode-6-143-accel.txt
+    COPYONLY
+)
+
 # Copy perfmon data for event-resolver tests.
 # build/bin/ copy is for CI (test.sh CWD), utests copy is for local dev.
 # PMURegisterDeclarations is copied to build/bin/ by src/CMakeLists.txt.
