@@ -220,6 +220,32 @@ TEST_F(LoadEventsTest, TestVerifyAllFieldsFromOpcodeFile)
     }
 }
 
+TEST_F(LoadEventsTest, ConvertsQatBandwidthFromMbpsToBytesPerSecond)
+{
+    opcodeFieldMap["divider"] = PCM::DIVIDER;
+
+    auto collectQatBandwidth = [](evt_cb_type type, void* ctx, counter& ctr, std::map<std::string, uint32_t>&, std::string, uint64)
+    {
+        if (type == EVT_LINE_COMPLETE && ctr.h_event_name == "QAT" && ctr.v_event_name.find("_BW(Bps)") != std::string::npos)
+        {
+            static_cast<std::vector<counter>*>(ctx)->push_back(ctr);
+        }
+        return 0;
+    };
+
+    std::vector<counter> bandwidthEvents;
+    ASSERT_NO_THROW({
+        load_events("opCode-6-143-accel.txt", opcodeFieldMap, collectQatBandwidth, &bandwidthEvents);
+    });
+    ASSERT_EQ(bandwidthEvents.size(), 2U);
+
+    const uint64_t driverMbps = 1000;
+    for (const auto& ctr : bandwidthEvents)
+    {
+        EXPECT_EQ(driverMbps * ctr.multiplier / ctr.divider, 125000000U) << ctr.v_event_name;
+    }
+}
+
 class PcmIioTopologyTestBase: public ::testing::Test
 {
 };
